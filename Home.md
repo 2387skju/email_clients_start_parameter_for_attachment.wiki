@@ -7,7 +7,7 @@ Improvements to this document are welcome. Otherwise: maybe fork it, if I'm not 
 
 Date: 2026-06-03
 
-### My environment:
+<ins>My environment:</ins>
 
 This document was primary written for the program [Caja Extensions Sendto](https://github.com/mate-desktop/caja-extensions/) in Desktop-Environment [MATE](https://www.mate-desktop.org), which uses glib/[GTK](https://gtk.org/).
 So, maybe some of the problem characters are only valid for this environment. The "Caja Extensions Sendto" uses `g_spawn_command_line_async` to start a program. If you use a Terminal-emulator for testing instead: you maybe must escape also other characters: example $.
@@ -16,7 +16,7 @@ So, maybe some of the problem characters are only valid for this environment. Th
 
 ------
 
-# Commands-Overview for typical email-clients
+# Overview typical starts
 
 Typical ways to compose email with attachment:
 
@@ -25,9 +25,7 @@ Typical ways to compose email with attachment:
   - inserted by vendor custom variant of mailto ( thunderbird )
 
 
-# Summary
-
-## Summary: attachments: suggested solution to send multiple attachments
+## Suggested solution to send multiple attachments
 
 First, I want to summaries this document. This is my suggestion to attach files:
 
@@ -42,7 +40,7 @@ First, I want to summaries this document. This is my suggestion to attach files:
 | evolution   | mailto:               | absolute-Path        | %-encode of the full (absolute) path
 
 
-# Overview:
+# Overview
 
 | program      | by parameter  | by mailto           | vendor custom variant (like mailto) |
 |--------------|---------------|---------------------|-------------------------------------|
@@ -62,10 +60,10 @@ First, I want to summaries this document. This is my suggestion to attach files:
 
 
 
-# E-mail address:
+# E-mail address
 
 
-### inserted by parameter:
+## Inserted by parameter
 
 Email-Adress inserted by parameter.
 
@@ -98,7 +96,7 @@ Email-Adress inserted by parameter.
 - vendor-mailto: thunderbird own vendor-variant of mailt: `--compose "to=..,attachment=.."` (vendor custom variant)
 
 
-### inserted by mailto:
+## Inserted by mailto
 
 Email-Adress inserted by mailto:.
 
@@ -113,7 +111,7 @@ Email-Adress inserted by mailto:.
 | thunderbird  | yes     | yes
 | evolution    | yes     | yes
 
-#### problem characters
+### Problem characters
 
 | program      | mailto: problem characters | mailto: %-encoded problem characters | 
 |--------------|----------------------------|--------------------------------------|
@@ -126,7 +124,7 @@ Email-Adress inserted by mailto:.
 | thunderbird  | todo                       |
 | evolution    | 
 
-### inserted by parameter:
+## Inserted by parameter
 
 Email-Adress inserted by parameter.
 
@@ -148,9 +146,9 @@ Email-Adress inserted by parameter.
 ---------------------------------
 ---------------------------------------------------------------------------------------------
 
-# Attachment:
+# Attachment
 
-### Notes / Info to headlines:
+### Notes / Info to headlines
 
 |             |                   |                           |
 |-------------|-------------------|---------------------------|
@@ -163,7 +161,9 @@ Email-Adress inserted by parameter.
 - headline: normal as full %-encoding = `g_uri_escape_string ( g_filename_from_uri ( uri_input_string)  ) `
 
 
-### parameter / mailto overview
+## Overview
+
+Overview abput possible parameter's or mailto.
 
 | program     | parameter |
 |-------------|-----------|
@@ -189,7 +189,7 @@ Email-Adress inserted by parameter.
 
 
 
-### inserted by parameter
+## Inserted by parameter
 
 | program     | normal | uri    |
 |-------------|--------|--------|
@@ -206,7 +206,9 @@ Email-Adress inserted by parameter.
 - headline: URI path = e.g. file:///home/user/test%20file
 
 
-### inserted by parameter : Parameter style for multiple files (unimportant)
+### Insert style for multiple files
+
+Attachment by parameter can be insert in two different styles (is unimportant).
 
 | program     | style --attach file1 --attach file2 <sup>[1](#c1)</sup> | style --attach file1 file2 <sup>[2](#c2)</sup> |
 |-------------|---------------------------------------------------------|------------------------------------------------|
@@ -225,11 +227,13 @@ Email-Adress inserted by parameter.
 
 
 
-### inserted by mailto* (or vendor variant):
+## Inserted by mailto* (or vendor variant)
 
 Example: email-prgramm mailto:a@b.com?attachment=%2Fhome%2Fuser%2Fcaja-sendto%2Ftestdateien%2Fabc
 
-#### absolute path 	(=normal path)
+### Absolute path
+
+These programms accept normal = absolute pathes.
 
 | program       | normal                               | special character problems |
 |---------------|--------------------------------------|----------------------------|
@@ -245,7 +249,9 @@ Example: email-prgramm mailto:a@b.com?attachment=%2Fhome%2Fuser%2Fcaja-sendto%2F
 
 * thunderbird = only in vendor own variant
 
-#### absolute path 	(=normal path) as full %-encoding
+### Absolute path as full %-encoding
+
+These programms accept normal = absolute pathes, in a full %-encoding.
 
 | program       | normal as full %-encoding            | special character problems |
 |---------------|--------------------------------------|----------------------------|
@@ -261,7 +267,7 @@ Example: email-prgramm mailto:a@b.com?attachment=%2Fhome%2Fuser%2Fcaja-sendto%2F
 
 * thunderbird = only in vendor own variant
 
-#### file:// path
+### URI ( = file:// path )
 
 URI means here, that a few reserved characters (e.g.: & ? #) are not %-encoded.
 
@@ -316,7 +322,7 @@ Special character problems in URI are normaly only these not converted character
   - With normal Path: you can not send any filename with `,` inside.
   - With URI-Path: you must escape `,` (=>to %2C) before full %-encoding:  This results in total `,` will be `%252C` (this works).<a name="d10"></a>
 
-### inserted by mailto: parameter name
+### mailto: parameter names
 | program        | parameter |
 |----------------|-----------|
 | balsa          | mailto:a@b.de?attach=
@@ -335,8 +341,7 @@ Special character problems in URI are normaly only these not converted character
 <ins>Notes / Info to headlines:</ins>
 - <b>1</b> = claws-mail :  mailto with alert = show extra dialog, that a file was added <a name="e1"></a>
 
-#### Thunderbird Examples:
-
+<ins>Thunderbird Examples:</ins>
  - `thunderbird --compose "to=..,attachment='...,...'"`
  - `thunderbird -compose "to=..,attachment='...,...'"`
  - `thunderbird -compose "to='a@b.com',body='text',attachment='file:///home/user/testfile1,file:///home/user/testfile2'"`
@@ -346,7 +351,9 @@ Special character problems in URI are normaly only these not converted character
 
 
 
-### summed up: where is `mailto:a@b.com?attach='/...X'&....='/...Y'`, with absolute filepath (=non URI) possible?
+## where is `mailto:a@b.com?attach='/...X'&....='/...Y'`, with absolute filepath (=non URI) possible?
+
+A short summerize.
 
 `mailto:a@b.com?attach='/home/user/first file name'&attach='/home/user/second file name'&`
 
@@ -369,13 +376,13 @@ Special character problems in URI are normaly only these not converted character
 
 
 
-
+<!--
 escape ' => %27 if not already escaped
 
 
 
 | program | /home/user/testfile | file:///home/user/testfile
-
+-->
 
 
 
@@ -383,7 +390,7 @@ escape ' => %27 if not already escaped
 ------
 
 
-## other programs, which does the same
+# Other programs, which does the same
 
 - xdg-utils :<br/>
 From flatpak-project ; 
@@ -410,7 +417,7 @@ Python-Script: https://gitlab.xfce.org/xfce/xfce4-settings/-/blob/master/dialogs
 
 -----
 
-### xdg-email test
+## xdg-email test
 
 Test: ":{mailto:?attach=/home/user/testfile1.txt&attach=/home/user/test%5Ffile%5F2.txt}"
 
@@ -426,10 +433,10 @@ Test: ":{mailto:?attach=/home/user/testfile1.txt&attach=/home/user/test%5Ffile%5
 
 
 
-## Tested with
+# Tested with
 
 
-### Test enviroment
+## Test enviroment
 
 - Tested on OS Debian 13
 - Balsa email client 2.6.4
@@ -440,7 +447,7 @@ Test: ":{mailto:?attach=/home/user/testfile1.txt&attach=/home/user/test%5Ffile%5
 
 
 
-### Setup email-clients for testing
+## Setup email-clients to test
 
 For most Email-Clients: No real existing email-account is needed in the email-client programs.
 Just simple insert any random / non-existing data for user-name/E-mail address/domain:
@@ -467,7 +474,7 @@ In *Evolution*: no account setup needed, for testing.
 
 ---
 
-### Examples:
+## Examples
 
 |         |         |
 |---------|---------|
@@ -481,8 +488,11 @@ In *Evolution*: no account setup needed, for testing.
 
 ---
 
-### E-mail address teststring
+## test data
 
+### test E-mail address
+
+I've tested with these email-adresses.
 
 Test-Strings for E-mail address:
 - `"John Doe O'Reily" <john.doe@example.com>`
@@ -505,7 +515,9 @@ Other ideas to test ( not tested currently ):
 "O'Reily, John Doe" <john.doe@example.com>
 ```
 
-### Tested files-name
+### test-files create
+
+I've tested with these filename.
 
 <details>
 <summary>Details: (click to open)</summary>
@@ -572,7 +584,7 @@ w&=w
 
 </details>
 
-### create test-files with shell-script
+### test-files create shell-script
 
 <details>
 <summary>Details: (click to open)</summary>
