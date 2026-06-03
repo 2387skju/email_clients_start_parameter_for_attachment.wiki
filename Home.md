@@ -385,27 +385,28 @@ escape ' => %27 if not already escaped
 
 ## other programs, which does the same
 
-- xdg-utils :</br>
+- xdg-utils :<br/>
 From flatpak-project ; 
 https://github.com/flatpak/flatpak-xdg-utils ; 
-src/xdg-email.c ; </br>
+src/xdg-email.c ; <br/>
 This is currently used by GNOME, and also react as mailto: - link handler (e.g. in Web-Browser).
 Support for Thunderbird attachment was removed, due to a vulnaribale in Web-Browsing context ( bugreports [1](https://github.com/flatpak/xdg-desktop-portal-gtk/pull/447) [2](https://gitlab.gnome.org/GNOME/nautilus/-/issues/2431) ).
 
-- xdg-email :</br>
+- xdg-email :<br/>
 From xdg-utils by freedesktop.org ; 
 Position local: /usr/bin/xdg-email ; 
-https://gitlab.freedesktop.org/xdg/xdg-utils/ </br>
+https://gitlab.freedesktop.org/xdg/xdg-utils/ <br/>
 A Shell Script for all desktop enviroments. Creates a mailto-String. with an extra handle for thunderbird. 
 When you start it with a mailto string: You can send ONLY one single attachment. 
 When you start it with --attach parameter: You can send multiple attachments.
 
-- xfce4-compose-mail :</br>
-From xfce ; </br>
-Position local: /usr/share/xfce4/xfce4-compose-mail ; 
-Python-Script: /xfce4-settings/xfce4-settings-4.20.1/dialogs/mime-settings/helpers/xfce4-compose-mail
+- xfce4-compose-mail :<br/>
+From xfce ; <br/>
+Position local: /usr/share/xfce4/xfce4-compose-mail ; <br/>
+Python-Script: https://gitlab.xfce.org/xfce/xfce4-settings/-/blob/master/dialogs/mime-settings/helpers/xfce4-compose-mail?ref_type=heads <br/>
+[raw file link](https://gitlab.xfce.org/xfce/xfce4-settings/-/raw/master/dialogs/mime-settings/helpers/xfce4-compose-mail?ref_type=heads)
 
-- Selflink: </br>This document is written for this project: [Caja Extensions Sendto](https://github.com/mate-desktop/caja-extensions/) from Desktop-Enviroment [MATE](https://www.mate-desktop.org)
+- Selflink: <br/>This document is written for this project: [Caja Extensions Sendto](https://github.com/mate-desktop/caja-extensions/) from Desktop-Enviroment [MATE](https://www.mate-desktop.org)
 
 -----
 
