@@ -65,7 +65,10 @@ First, I want to summaries this document. This is my suggestion to attach files:
 # E-mail address:
 
 
-### E-mail address: inserted by parameter:
+### inserted by parameter:
+
+Email-Adress inserted by parameter.
+
 
 | program     | parameter  |required | NULL | ""  | accept URI encoded |
 |-------------|------------|---------|------|-----|--------------------|
@@ -95,7 +98,9 @@ First, I want to summaries this document. This is my suggestion to attach files:
 - vendor-mailto: thunderbird own vendor-variant of mailt: `--compose "to=..,attachment=.."` (vendor custom variant)
 
 
-### E-mail address: inserted by mailto:
+### inserted by mailto:
+
+Email-Adress inserted by mailto:.
 
 | program      | mailto: | mailto: %-encoded |
 |--------------|---------|-------------------|
@@ -121,8 +126,9 @@ First, I want to summaries this document. This is my suggestion to attach files:
 | thunderbird  | todo                       |
 | evolution    | 
 
-### E-mail address: inserted by parameter:
+### inserted by parameter:
 
+Email-Adress inserted by parameter.
 
 | program      | problem characters         | %-encoded problem characters         | 
 |--------------|----------------------------|--------------------------------------|
@@ -144,7 +150,7 @@ First, I want to summaries this document. This is my suggestion to attach files:
 
 # Attachment:
 
-<ins>Notes / Info to headlines:</ins>
+### Notes / Info to headlines:
 
 |             |                   |                           |
 |-------------|-------------------|---------------------------|
@@ -157,7 +163,7 @@ First, I want to summaries this document. This is my suggestion to attach files:
 - headline: normal as full %-encoding = `g_uri_escape_string ( g_filename_from_uri ( uri_input_string)  ) `
 
 
-### Attachment: parameter / mailto overview
+### parameter / mailto overview
 
 | program     | parameter |
 |-------------|-----------|
@@ -183,7 +189,7 @@ First, I want to summaries this document. This is my suggestion to attach files:
 
 
 
-### Attachment: inserted by parameter
+### inserted by parameter
 
 | program     | normal | uri    |
 |-------------|--------|--------|
@@ -200,7 +206,7 @@ First, I want to summaries this document. This is my suggestion to attach files:
 - headline: URI path = e.g. file:///home/user/test%20file
 
 
-### Attachment: inserted by parameter : Parameter style for multiple files (unimportant)
+### inserted by parameter : Parameter style for multiple files (unimportant)
 
 | program     | style --attach file1 --attach file2 <sup>[1](#c1)</sup> | style --attach file1 file2 <sup>[2](#c2)</sup> |
 |-------------|---------------------------------------------------------|------------------------------------------------|
@@ -219,7 +225,7 @@ First, I want to summaries this document. This is my suggestion to attach files:
 
 
 
-### Attachment: inserted by mailto* (or vendor variant):
+### inserted by mailto* (or vendor variant):
 
 Example: email-prgramm mailto:a@b.com?attachment=%2Fhome%2Fuser%2Fcaja-sendto%2Ftestdateien%2Fabc
 
@@ -310,7 +316,7 @@ Special character problems in URI are normaly only these not converted character
   - With normal Path: you can not send any filename with `,` inside.
   - With URI-Path: you must escape `,` (=>to %2C) before full %-encoding:  This results in total `,` will be `%252C` (this works).<a name="d10"></a>
 
-### Attachment: inserted by mailto: parameter name
+### inserted by mailto: parameter name
 | program        | parameter |
 |----------------|-----------|
 | balsa          | mailto:a@b.de?attach=
