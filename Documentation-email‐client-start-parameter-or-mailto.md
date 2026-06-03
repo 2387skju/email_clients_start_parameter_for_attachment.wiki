@@ -383,170 +383,6 @@ escape ' => %27 if not already escaped
 ## Test string / files
 
 
-### E-mail address teststring
-
-
-```
-testmailadress re !	# 	$ 	& 	'  ( 	) 	* 	+ 	, a.test reserverc chars ! 	# 	$ 	& 	' 	( 	) 	* 	+ 	, 	 	: 	; 	= 	? 	@ 	[ 	].test test ␣ 	" 	% 	- 	. 	< 	> 	\ 	^ 	_ 	` 	{ 	| 	} 	~ 	£ 	€ test.txt uu 汉语; traditional Chinese: 漢語; pinyin: Hànyǔ,[a] written: 中文; .txt
-```
-
-Other ideas to test ( not tested currently ):
-
-```
-"John Doe O'Reily" <john.doe@example.com>
-```
-
-```
-"O'Reily, John Doe" <john.doe@example.com>
-```
-
-### Tested files-name
-
-<details>
-<summary>Details: (click to open)</summary>
-
-```
-a 25%25mak
-a"
-a%3Fb
-a%20dd
-a%25b
-a&
-a'
-a,
-a$b
-a¹b
-a%a
-a'a
-aäo
-a!b
-a#b
-a%b
-a&b
-a'b
-a+b
-a,b
-a:b
-a;b
-a<b
-a=b
-a=b (4. copie)
-a>b
-a?b
-a?b (5. copie)
-a@b
-a[b
-a\b
-a\b (7. copie)
-a]b
-a~b
-a*b c
-abc
-a(b d
-a)b e
-a*b (copie)
-a?b X. copie
-a'c
-a' d
-a" copie
-a' (copie)A-Za-z0-9.!#$%&'*+-\=?^_`{|}
-a niño b
-a?o
-a chars empty
-a chars empty2
-c%25c
-d&%25d
-def
-reserverc chars ! 	# 	$ 	& 	' 	( 	) 	* 	+ 	, 	 	: 	; 	= 	? 	@ 	[ 	].test
-===> this is in URI: reserverc%20chars%20!%20%09%23%20%09$%20%09&%20%09'%20%09(%20%09)%20%09*%20%09+%20%09,%20%09%20%09:%20%09;%20%09=%20%09%3F%20%09@%20%09%5B%20%09%5D.test
-test ␣ 	" 	% 	- 	. 	< 	> 	\ 	^ 	_ 	` 	{ 	| 	} 	~ 	£ 	€ test.txt
-===> this is in URI: test%20␣%20%09%22%20%09%25%20%09-%20%09.%20%09%3C%20%09%3E%20%09%5C%20%09%5E%20%09_%20%09%60%20%09%7B%20%09%7C%20%09%7D%20%09~%20%09£%20%09€%20test.txt
-uu 汉语; traditional Chinese: 漢語; pinyin: Hànyǔ,[a] written: 中文; .txt
-w&=w
-```
-
-</details>
-
-### create test-files with shell-script
-
-<details>
-<summary>Details: (click to open)</summary>
-```
-#!/bin/bash
-
-# testfiles
-
-# escape needed for chars '
-# replace it with '\''
-
-mkdir testfiles
-cd testfiles
-touch 'a 25%25mak';
-touch 'a"';
-touch 'a%3Fb';
-touch 'a%20dd';
-touch 'a%25b';
-touch 'a&';
-touch 'a'\''';
-touch 'a,';
-touch 'a$b';
-touch 'a¹b';
-touch 'a%a';
-touch 'a'\''a';
-touch 'aäo';
-touch 'a!b';
-touch 'a#b';
-touch 'a%b';
-touch 'a&b';
-touch 'a'\''b';
-touch 'a+b';
-touch 'a,b';
-touch 'a:b';
-touch 'a;b';
-touch 'a<b';
-touch 'a=b';
-touch 'a=b (4. copie)';
-touch 'a>b';
-touch 'a?b';
-touch 'a?b (5. copie)';
-touch 'a@b';
-touch 'a[b';
-touch 'a\b';
-touch 'a\b (7. copie)';
-touch 'a]b';
-touch 'a~b';
-touch 'a*b c';
-touch 'abc';
-touch 'a(b d';
-touch 'a)b e';
-touch 'a*b (copie)';
-touch 'a?b X. copie';
-touch 'a'\''c';
-touch 'a'\'' d';
-touch 'a" copie'
-touch 'a'\'' (copie)A-Za-z0-9.!#$%&'\''*+-\=?^_`{|}';
-touch 'a niño b';
-touch 'a?o';
-touch 'a chars empty';
-touch 'a chars empty2';
-touch 'c%25c';
-touch 'd&%25d';
-touch 'def';
-touch 'reserverc chars ! 	# 	$ 	& 	'\'' 	( 	) 	* 	+ 	, 	 	: 	; 	= 	? 	@ 	[ 	].test';
-touch 'test ␣ 	" 	% 	- 	. 	< 	> 	\ 	^ 	_ 	` 	{ 	| 	} 	~ 	£ 	€ test.txt';
-touch 'uu 汉语; traditional Chinese: 漢語; pinyin: Hànyǔ,[a] written: 中文; .txt';
-touch 'w&=w'
-```
-
-</details>
-
-
-Test-Strings for E-mail address:
-- `"John Doe O'Reily" <john.doe@example.com>`
-- `"john o'reily"@example.com` . General this is a valid e-mail-address, but not very
-common. I think there are also mostly forbidden by the email-provider (( or maybe
-produce other problems )). Anyway.
-
 ### How to setup, for the email-clients for testing
 
 For most Email-Clients: No real existing email-account is needed in the email-client programs.
@@ -634,3 +470,172 @@ Test: ":{mailto:?attach=/home/user/testfile1.txt&attach=/home/user/test%5Ffile%5
 | evolution         | y | y
 
 
+
+
+### E-mail address teststring
+
+
+Test-Strings for E-mail address:
+- `"John Doe O'Reily" <john.doe@example.com>`
+- `"john o'reily"@example.com` . General this is a valid e-mail-address, but not very
+common. I think there are also mostly forbidden by the email-provider (( or maybe
+produce other problems )). Anyway.
+
+
+```
+testmailadress re !	# 	$ 	& 	'  ( 	) 	* 	+ 	, a.test reserverc chars ! 	# 	$ 	& 	' 	( 	) 	* 	+ 	, 	 	: 	; 	= 	? 	@ 	[ 	].test test ␣ 	" 	% 	- 	. 	< 	> 	\ 	^ 	_ 	` 	{ 	| 	} 	~ 	£ 	€ test.txt uu 汉语; traditional Chinese: 漢語; pinyin: Hànyǔ,[a] written: 中文; .txt
+```
+
+Other ideas to test ( not tested currently ):
+
+```
+"John Doe O'Reily" <john.doe@example.com>
+```
+
+```
+"O'Reily, John Doe" <john.doe@example.com>
+```
+
+### Tested files-name
+
+<details>
+<summary>Details: (click to open)</summary>
+
+```
+a 25%25mak
+a"
+a%3Fb
+a%20dd
+a%25b
+a&
+a'
+a,
+a$b
+a¹b
+a%a
+a'a
+aäo
+a!b
+a#b
+a%b
+a&b
+a'b
+a+b
+a,b
+a:b
+a;b
+a<b
+a=b
+a=b (4. copie)
+a>b
+a?b
+a?b (5. copie)
+a@b
+a[b
+a\b
+a\b (7. copie)
+a]b
+a~b
+a*b c
+abc
+a(b d
+a)b e
+a*b (copie)
+a?b X. copie
+a'c
+a' d
+a" copie
+a' (copie)A-Za-z0-9.!#$%&'*+-\=?^_`{|}
+a niño b
+a?o
+a chars empty
+a chars empty2
+c%25c
+d&%25d
+def
+reserverc chars ! 	# 	$ 	& 	' 	( 	) 	* 	+ 	, 	 	: 	; 	= 	? 	@ 	[ 	].test
+===> this is in URI: reserverc%20chars%20!%20%09%23%20%09$%20%09&%20%09'%20%09(%20%09)%20%09*%20%09+%20%09,%20%09%20%09:%20%09;%20%09=%20%09%3F%20%09@%20%09%5B%20%09%5D.test
+test ␣ 	" 	% 	- 	. 	< 	> 	\ 	^ 	_ 	` 	{ 	| 	} 	~ 	£ 	€ test.txt
+===> this is in URI: test%20␣%20%09%22%20%09%25%20%09-%20%09.%20%09%3C%20%09%3E%20%09%5C%20%09%5E%20%09_%20%09%60%20%09%7B%20%09%7C%20%09%7D%20%09~%20%09£%20%09€%20test.txt
+uu 汉语; traditional Chinese: 漢語; pinyin: Hànyǔ,[a] written: 中文; .txt
+w&=w
+```
+
+</details>
+
+### create test-files with shell-script
+
+<details>
+<summary>Details: (click to open)</summary>
+
+```
+#!/bin/bash
+
+# testfiles
+
+# escape needed for chars '
+# replace it with '\''
+
+mkdir testfiles
+cd testfiles
+touch 'a 25%25mak';
+touch 'a"';
+touch 'a%3Fb';
+touch 'a%20dd';
+touch 'a%25b';
+touch 'a&';
+touch 'a'\''';
+touch 'a,';
+touch 'a$b';
+touch 'a¹b';
+touch 'a%a';
+touch 'a'\''a';
+touch 'aäo';
+touch 'a!b';
+touch 'a#b';
+touch 'a%b';
+touch 'a&b';
+touch 'a'\''b';
+touch 'a+b';
+touch 'a,b';
+touch 'a:b';
+touch 'a;b';
+touch 'a<b';
+touch 'a=b';
+touch 'a=b (4. copie)';
+touch 'a>b';
+touch 'a?b';
+touch 'a?b (5. copie)';
+touch 'a@b';
+touch 'a[b';
+touch 'a\b';
+touch 'a\b (7. copie)';
+touch 'a]b';
+touch 'a~b';
+touch 'a*b c';
+touch 'abc';
+touch 'a(b d';
+touch 'a)b e';
+touch 'a*b (copie)';
+touch 'a?b X. copie';
+touch 'a'\''c';
+touch 'a'\'' d';
+touch 'a" copie'
+touch 'a'\'' (copie)A-Za-z0-9.!#$%&'\''*+-\=?^_`{|}';
+touch 'a niño b';
+touch 'a?o';
+touch 'a chars empty';
+touch 'a chars empty2';
+touch 'c%25c';
+touch 'd&%25d';
+touch 'def';
+touch 'reserverc chars ! 	# 	$ 	& 	'\'' 	( 	) 	* 	+ 	, 	 	: 	; 	= 	? 	@ 	[ 	].test';
+touch 'test ␣ 	" 	% 	- 	. 	< 	> 	\ 	^ 	_ 	` 	{ 	| 	} 	~ 	£ 	€ test.txt';
+touch 'uu 汉语; traditional Chinese: 漢語; pinyin: Hànyǔ,[a] written: 中文; .txt';
+touch 'w&=w'
+```
+
+</details>
+
+
+<!--- !!!! WARNING: Content here afterward are maybe not visible, due to a render Error after tag details  !!!! -->
