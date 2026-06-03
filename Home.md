@@ -54,7 +54,7 @@ First, I want to summaries this document. This is my suggestion to attach files:
 | thunderbird  | no            | yes (-)             | yes (+Attach)
 | evolution    | ?             | yes (+Attach)
 
-#### Notes / Info to headlines:
+<ins>Notes / Info to headlines:</ins>
 - yes (+Attach) = also allow attachment
 - yes (+OneFileAttach) = also allow attachment, but only one single file
 - yes (-) = not allow attachment
@@ -84,7 +84,7 @@ First, I want to summaries this document. This is my suggestion to attach files:
 | thunderbird | -remote ...|
 | evolution   | mailto:    |
 
-#### Notes / Info to headlines:
+<ins>Notes / Info to headlines:</ins>
 - headline: required: `--compose` is required to compose an Email with attachmen (= only adding parameter --attach , is not sufficient).
 - headline: NULL = allow null: example `emailprogramm --compose --attach ...`
 - headline: "" = allow "" = allow empty string : example:  `emailprogramm --compose "" --attach ... ` = Allow empty string emailadress.
@@ -135,7 +135,7 @@ First, I want to summaries this document. This is my suggestion to attach files:
 | thunderbird* | ' " ?                      | , <sup>[1](#b1)</sup>
 | evolution    | not supported by parameter
 
-#### Notes / Info to headlines:
+<ins>Notes / Info to headlines:</ins>
 - * thunderbird = only in vendor own variant
 - <b>1</b> , can used to add multiple E-mail addresss <a name="b1"></a>
 
@@ -144,7 +144,7 @@ First, I want to summaries this document. This is my suggestion to attach files:
 
 # Attachment:
 
-#### Notes / Info to headlines:
+<ins>Notes / Info to headlines:</ins>
 
 |             |                   |                           |
 |-------------|-------------------|---------------------------|
@@ -195,7 +195,7 @@ First, I want to summaries this document. This is my suggestion to attach files:
 | thunderbird | no support of parameters for attachment (?)
 | evolution   | no support of parameters for attachment (?)
 
-#### Notes / Info to headlines:
+<ins>Notes / Info to headlines:</ins>
 - headline: Normal path = e.g. /home/user/test file
 - headline: URI path = e.g. file:///home/user/test%20file
 
@@ -209,7 +209,7 @@ First, I want to summaries this document. This is my suggestion to attach files:
 | sylpheed    | yes                                                     | yes
 | kmail       | yes                                                     | yes
 
-#### Notes / Info to headlines:
+<ins>Notes / Info to headlines:</ins>
 - <b>1</b> headline: Example ` --attach "/home/user/file1" --attach "/home/user/file2"` <a name="c1"></a>
 - <b>2</b> headline: Example ` --attach "/home/user/file1" "/home/user/file2"` <a name="c2"></a>
 
@@ -276,7 +276,7 @@ Special character problems in URI are normaly only these not converted character
 
 * thunderbird = only in vendor own variant
 
-#### Notes / Info to headlines:
+<ins>Notes / Info to headlines:</ins>
 - `g_uri_escape_string ( uri )` = this means: some characters are %-endoded a second time
 - todo = not tested
 - <b>1</b>: balsa:
@@ -326,7 +326,7 @@ Special character problems in URI are normaly only these not converted character
 | evolution      | mailto:a@b.de?attach=
 | evolution      | mailto:a@b.de?attachment=
 
-#### Notes / Info to headlines:
+<ins>Notes / Info to headlines:</ins>
 - <b>1</b> = claws-mail :  mailto with alert = show extra dialog, that a file was added <a name="e1"></a>
 
 #### Thunderbird Examples:
@@ -355,7 +355,7 @@ Special character problems in URI are normaly only these not converted character
 | evolution   | ok          | but needs a full [%-encoding](https://en.wikipedia.org/wiki/Percent-encoding)
 
 
-#### Notes / Info to headlines:
+<ins>Notes / Info to headlines:</ins>
 - <b>1</b> = claws-mail :  mailto with alert = show extra dialog, with text like: "... a file was attach, please check..."<a name="f1"></a>
 - <b>2</b> = kmail: filename with % inside have problems:
   - with strings, which looks like a [%-encoding-sequence](https://en.wikipedia.org/wiki/Percent-encoding), e.g.: %20 ;
