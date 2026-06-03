@@ -9,7 +9,7 @@ Date: 2026-06-03
 
 <ins>My environment:</ins>
 
-This document was primary written for the program [Caja Extensions Sendto](https://github.com/mate-desktop/caja-extensions/) in Desktop-Environment [MATE](https://www.mate-desktop.org), which uses glib/[GTK](https://gtk.org/).
+This document was primary written for the program `caja-sendto` [Caja Extensions Sendto](https://github.com/mate-desktop/caja-extensions/) in Desktop-Environment [MATE](https://www.mate-desktop.org), which uses glib/[GTK](https://gtk.org/).
 So, maybe some of the problem characters are only valid for this environment. The "Caja Extensions Sendto" uses `g_spawn_command_line_async` to start a program. If you use a Terminal-emulator for testing instead: you maybe must escape also other characters: example $.
 
 
@@ -413,7 +413,7 @@ Position local: /usr/share/xfce4/xfce4-compose-mail ; <br/>
 Python-Script: https://gitlab.xfce.org/xfce/xfce4-settings/-/blob/master/dialogs/mime-settings/helpers/xfce4-compose-mail?ref_type=heads <br/>
 [raw file link](https://gitlab.xfce.org/xfce/xfce4-settings/-/raw/master/dialogs/mime-settings/helpers/xfce4-compose-mail?ref_type=heads)
 
-- Selflink: <br/>This document is written for this project: [Caja Extensions Sendto](https://github.com/mate-desktop/caja-extensions/) from Desktop-Enviroment [MATE](https://www.mate-desktop.org)
+- caja-sendto selflink: <br/>This document is written for this project: [Caja Extensions Sendto](https://github.com/mate-desktop/caja-extensions/) from Desktop-Enviroment [MATE](https://www.mate-desktop.org)
 
 
 
