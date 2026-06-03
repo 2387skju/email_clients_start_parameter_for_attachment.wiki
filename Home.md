@@ -415,9 +415,9 @@ Python-Script: https://gitlab.xfce.org/xfce/xfce4-settings/-/blob/master/dialogs
 
 - Selflink: <br/>This document is written for this project: [Caja Extensions Sendto](https://github.com/mate-desktop/caja-extensions/) from Desktop-Enviroment [MATE](https://www.mate-desktop.org)
 
------
 
-## xdg-email test
+
+<ins>xdg-email test:</ins>
 
 Test: ":{mailto:?attach=/home/user/testfile1.txt&attach=/home/user/test%5Ffile%5F2.txt}"
 
@@ -431,12 +431,12 @@ Test: ":{mailto:?attach=/home/user/testfile1.txt&attach=/home/user/test%5Ffile%5
 | thunderbird       | y | y
 | evolution         | y | y
 
-
+-----
 
 # Tested with
 
 
-## Test enviroment
+<ins>Test enviroment:</ins>
 
 - Tested on OS Debian 13
 - Balsa email client 2.6.4
@@ -474,7 +474,7 @@ In *Evolution*: no account setup needed, for testing.
 
 ---
 
-## Examples
+## Example commands
 
 |         |         |
 |---------|---------|
@@ -490,7 +490,7 @@ In *Evolution*: no account setup needed, for testing.
 
 ## Test data
 
-### Test E-mail address
+<ins>Test E-mail address:</ins>
 
 I've tested with these email-adresses.
 
@@ -515,7 +515,7 @@ Other ideas to test ( not tested currently ):
 "O'Reily, John Doe" <john.doe@example.com>
 ```
 
-### Test-files create
+<ins>Test-files create:</ins>
 
 I've tested with these filename.
 
@@ -584,7 +584,7 @@ w&=w
 
 </details>
 
-### Test-files create shell-script
+<ins>Test-files create shell-script:</ins>
 
 <details>
 <summary>Details: (click to open)</summary>
