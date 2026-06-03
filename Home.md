@@ -371,58 +371,6 @@ escape ' => %27 if not already escaped
 | program | /home/user/testfile | file:///home/user/testfile
 
 
-## Test enviroment
-
-- Tested on OS Debian 13
-- Balsa email client 2.6.4
-- Claws Mail version 4.3.1
-- Sylpheed version 3.8.0beta1
-- kmail2 6.3.3 (24.12.3)
-- geary 46.0
-
-## Test string / files
-
-
-### How to setup, for the email-clients for testing
-
-For most Email-Clients: No real existing email-account is needed in the email-client programs.
-Just simple insert any random / non-existing data for user-name/E-mail address/domain:
-
-In *Balsa*: insert any data you want (name, E-mail address, server). Step 3: click: verify locations.
-
-In *Claws*:
- - In step 1: insert any data you want (name, E-mail address).
- - In step 2: select server-typ (drop-Down menu): "local Mbox file" ( instead of "pop3"/"imap")
-
-In *Sylpheed*: insert any data you want (name, E-mail address, server).
-
-In *Kmail*: no account setup needed, for testing.
-
-In *Geary*: Full working online (once) setup required, for testing.
-After closing Geary, do start the test too fast: If Geary was exit (= not visible anymore), it needs 5 Seconds to be really fully closed. You need to wait this time before doing the next test (or simple do not close Geary while doing multiple tests).
-
-In *Thunderbird*:
- - insert any data you want (name, E-mail address),
- - click on *configure manually* (a blue text-link) and scroll down, and
- - click on *Advanced config* (a blue text-link).
-
-In *Evolution*: no account setup needed, for testing.
-
----
-
-Examples:
-
-|         |         |
-|---------|---------|
-| balsa   | --compose='a@b.net' --attach="file:///home/user/testfile1" --attach="file:///home/user/test%20space%20file2" |
-| claws-mail  | --compose 'a%40b.net' --attach "file:///home/user/testfile1" "file:///home/user/test%20space%20file2" |
-| sylpheed  | --compose 'a%40b.net' --attach '/home/user/testfile1' '/home/user/test space file2' |
-| geary | "mailto:a%40b.net?attach=file%3A%2F%2F%2Fhome%2Fuser%2Ftestfile1&attach=file%3A%2F%2F%2Fhome%2Ftest%2520space%2520file2"
-| thunderbird | -compose "to='a@b.net',attachment='file:///home/user/testfile1,file:///home/user/test%20space%20file2'" |
-| evolution  | mailto:'a%40b.net'?attach="file%3A%2F%2F%2Fhome%2Fuser%2Ftestfile1"&attach="file%3A%2F%2F%2Fhome%2Ftest%2520space%2520file2" |
-| evolution  | "mailto:a%40b.net?attach=file%3A%2F%2F%2Fhome%2Fuser%2Ftestfile1&attach=file%3A%2F%2F%2Fhome%2Ftest%2520space%2520file2" |
-
----
 
 
 
@@ -455,7 +403,7 @@ Python-Script: /xfce4-settings/xfce4-settings-4.20.1/dialogs/mime-settings/helpe
 
 -----
 
-## xdg-email test
+### xdg-email test
 
 Test: ":{mailto:?attach=/home/user/testfile1.txt&attach=/home/user/test%5Ffile%5F2.txt}"
 
@@ -471,6 +419,60 @@ Test: ":{mailto:?attach=/home/user/testfile1.txt&attach=/home/user/test%5Ffile%5
 
 
 
+## Tested with
+
+
+### Test enviroment
+
+- Tested on OS Debian 13
+- Balsa email client 2.6.4
+- Claws Mail version 4.3.1
+- Sylpheed version 3.8.0beta1
+- kmail2 6.3.3 (24.12.3)
+- geary 46.0
+
+
+
+### Setup email-clients for testing
+
+For most Email-Clients: No real existing email-account is needed in the email-client programs.
+Just simple insert any random / non-existing data for user-name/E-mail address/domain:
+
+In *Balsa*: insert any data you want (name, E-mail address, server). Step 3: click: verify locations.
+
+In *Claws*:
+ - In step 1: insert any data you want (name, E-mail address).
+ - In step 2: select server-typ (drop-Down menu): "local Mbox file" ( instead of "pop3"/"imap")
+
+In *Sylpheed*: insert any data you want (name, E-mail address, server).
+
+In *Kmail*: no account setup needed, for testing.
+
+In *Geary*: Full working online (once) setup required, for testing.
+After closing Geary, do start the test too fast: If Geary was exit (= not visible anymore), it needs 5 Seconds to be really fully closed. You need to wait this time before doing the next test (or simple do not close Geary while doing multiple tests).
+
+In *Thunderbird*:
+ - insert any data you want (name, E-mail address),
+ - click on *configure manually* (a blue text-link) and scroll down, and
+ - click on *Advanced config* (a blue text-link).
+
+In *Evolution*: no account setup needed, for testing.
+
+---
+
+### Examples:
+
+|         |         |
+|---------|---------|
+| balsa   | --compose='a@b.net' --attach="file:///home/user/testfile1" --attach="file:///home/user/test%20space%20file2" |
+| claws-mail  | --compose 'a%40b.net' --attach "file:///home/user/testfile1" "file:///home/user/test%20space%20file2" |
+| sylpheed  | --compose 'a%40b.net' --attach '/home/user/testfile1' '/home/user/test space file2' |
+| geary | "mailto:a%40b.net?attach=file%3A%2F%2F%2Fhome%2Fuser%2Ftestfile1&attach=file%3A%2F%2F%2Fhome%2Ftest%2520space%2520file2"
+| thunderbird | -compose "to='a@b.net',attachment='file:///home/user/testfile1,file:///home/user/test%20space%20file2'" |
+| evolution  | mailto:'a%40b.net'?attach="file%3A%2F%2F%2Fhome%2Fuser%2Ftestfile1"&attach="file%3A%2F%2F%2Fhome%2Ftest%2520space%2520file2" |
+| evolution  | "mailto:a%40b.net?attach=file%3A%2F%2F%2Fhome%2Fuser%2Ftestfile1&attach=file%3A%2F%2F%2Fhome%2Ftest%2520space%2520file2" |
+
+---
 
 ### E-mail address teststring
 
