@@ -148,7 +148,7 @@ Email-Adress inserted by parameter.
 
 # Attachment
 
-### Notes / Info to headlines
+<ins>Notes / Info to headlines</ins>
 
 |             |                   |                           |
 |-------------|-------------------|---------------------------|
@@ -488,9 +488,9 @@ In *Evolution*: no account setup needed, for testing.
 
 ---
 
-## test data
+## Test data
 
-### test E-mail address
+### Test E-mail address
 
 I've tested with these email-adresses.
 
@@ -515,7 +515,7 @@ Other ideas to test ( not tested currently ):
 "O'Reily, John Doe" <john.doe@example.com>
 ```
 
-### test-files create
+### Test-files create
 
 I've tested with these filename.
 
@@ -584,7 +584,7 @@ w&=w
 
 </details>
 
-### test-files create shell-script
+### Test-files create shell-script
 
 <details>
 <summary>Details: (click to open)</summary>
