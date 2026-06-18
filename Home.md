@@ -300,7 +300,7 @@ Special character problems in URI are normaly only these not converted character
 - <b>4</b>: kmail: ? # %
   - % only with string, which looks like a [%-encoding-sequence](https://en.wikipedia.org/wiki/Percent-encoding), e.g.: %20 or %7C ; example problem file: `percentOf%7ColumnsInFilename`:
   - Not working is: Tried to fix with an addational (=second* time) uri-encode (fully, without reservered), does not help for kmail.<a name="d4"></a>
-- <b>5</b>: kmail: special problem: example problem file: `test&=file` or `test&xxx=file`: Both characters `&`and `=` in this order (!), is the problem. That problem exists in normal and uri (=file://) pathes.
+- <b>5</b>: kmail: special problem: example problem file: `test&=file` or `test&xxx=file`: Both characters `&`and `=` in this order (!), is the problem. That problem exists in normal and uri (=file://) pathes. See [Bug-Report](https://bugs.kde.org/show_bug.cgi?id=521622).
   - Fix is: URI-Encode:  % => %25 ; The total filename looks like: `...attach="/home/user/test%2526%253Dfile"` (alternative: `%26%253D"` or `%2526%3D"`)
   - Don't work here: `g_filename_from_uri (...) => g_uri_escape_string (...) ` . This will make a full complete Percent-encoding String (= but this time as a uri-encoding without any reserved characters) .<a name="d5"></a>
 - <b>6</b>: evolution: & % ( note for normal path only: % only with string, which looks like a [%-encoding-sequence](https://en.wikipedia.org/wiki/Percent-encoding), e.g.: %20 ) ;
@@ -373,6 +373,7 @@ A short summerize.
 - <b>2</b> = kmail: filename with % inside have problems:
   - with strings, which looks like a [%-encoding-sequence](https://en.wikipedia.org/wiki/Percent-encoding), e.g.: %20 ;
   - no fix currently known: replace with URI-Encoded %25 does not helped <a name="f2"></a>
+  - Problem with &= see [Bugreport](https://bugs.kde.org/show_bug.cgi?id=521622)
 
 
 
@@ -393,19 +394,19 @@ escape ' => %27 if not already escaped
 # Other programs, which does the same
 
 - xdg-utils :<br/>
-From flatpak-project ; 
-https://github.com/flatpak/flatpak-xdg-utils ; 
+From flatpak-project ;  <br/>
+https://github.com/flatpak/flatpak-xdg-utils ;  <br/>
 src/xdg-email.c ; <br/>
-This is currently used by GNOME, and also react as mailto: - link handler (e.g. in Web-Browser).
+This is currently used by GNOME, and also react as mailto: - link handler (e.g. in Web-Browser).<br/>
 Support for Thunderbird attachment was removed, due to a vulnaribale in Web-Browsing context ( bugreports [1](https://github.com/flatpak/xdg-desktop-portal-gtk/pull/447) [2](https://gitlab.gnome.org/GNOME/nautilus/-/issues/2431) ).
 
 - xdg-email :<br/>
-From xdg-utils by freedesktop.org ; 
-Position local: /usr/bin/xdg-email ; 
+From xdg-utils by freedesktop.org ;  <br/>
+Position local: /usr/bin/xdg-email ;  <br/>
 https://gitlab.freedesktop.org/xdg/xdg-utils/ <br/>
-A Shell Script for all desktop enviroments. Creates a mailto-String. with an extra handle for thunderbird. 
-When you start it with a mailto string: You can send ONLY one single attachment. 
-When you start it with --attach parameter: You can send multiple attachments.
+A Shell Script for all desktop enviroments. Creates a mailto-String. with an extra handle for thunderbird. <br/>
+When you start it with a mailto string: You can send ONLY one single attachment. <br/>
+When you start it with --attach parameter: You can send multiple attachments.<br/>
 
 - xfce4-compose-mail :<br/>
 From xfce ; <br/>
@@ -413,7 +414,16 @@ Position local: /usr/share/xfce4/xfce4-compose-mail ; <br/>
 Python-Script: https://gitlab.xfce.org/xfce/xfce4-settings/-/blob/master/dialogs/mime-settings/helpers/xfce4-compose-mail?ref_type=heads <br/>
 [raw file link](https://gitlab.xfce.org/xfce/xfce4-settings/-/raw/master/dialogs/mime-settings/helpers/xfce4-compose-mail?ref_type=heads)
 
-- caja-sendto selflink: <br/>This document is written for this project: [Caja Extensions Sendto](https://github.com/mate-desktop/caja-extensions/) from Desktop-Enviroment [MATE](https://www.mate-desktop.org)
+- kde filemanager dolphin plugin </br>
+How to use: Activate it in dolphin setting. Then: right mouse click on a file -> share -> send by Email<br/>
+Sourcecode:<br/>
+https://invent.kde.org/frameworks/purpose/-/blob/master/src/plugins/email/emailplugin.cpp?ref_type=heads<br/>
+https://invent.kde.org/frameworks/kio/-/blob/master/src/gui/kemailclientlauncherjob.cpp
+
+
+- mate caja caja-sendto (selflink): <br/>
+This document is written for this project: [Caja Extensions Sendto](https://github.com/mate-desktop/caja-extensions/) from Desktop-Enviroment [MATE](https://www.mate-desktop.org)
+How to use: `caja-sendto /home/user/file1 /home/user/file2`<br/>
 
 
 
@@ -430,6 +440,17 @@ Test: ":{mailto:?attach=/home/user/testfile1.txt&attach=/home/user/test%5Ffile%5
 | geary             | y | y
 | thunderbird       | y | y
 | evolution         | y | y
+
+### sourcecode mailto
+
+Relevant Email-Clients sourcecode of mailto implemention.
+
+| program              | file                          | function |
+|----------------------|-------------------------------|----------|
+|Evolution             | [src/composer/e-msg-composer.c](https://gitlab.gnome.org/GNOME/evolution/-/blob/master/src/composer/e-msg-composer.c?ref_type=heads) | handle_mailto() in [line 5755](https://gitlab.gnome.org/GNOME/evolution/-/blob/master/src/composer/e-msg-composer.c?ref_type=heads#L5755)
+|~~in the past:Kmail~~ | ~~src/kmkernel.cpp~~          | ~~handle_mailto()~~ |
+|Kmail                 | [src/commandlineinfo.cpp](https://invent.kde.org/pim/kmail/-/blob/master/src/commandlineinfo.cpp?ref_type=heads)   | CommandLineInfo::parseCommandLine() in [line 162](https://invent.kde.org/pim/kmail/-/blob/master/src/commandlineinfo.cpp?ref_type=heads#L162) |
+|Kmail                 | [pim messagecore stringutil.cpp](https://invent.kde.org/pim/messagelib/-/blob/master/messagecore/src/utils/stringutil.cpp?ref_type=heads)   | messagecore/src/utils/stringutil parseMailtoUrl() |
 
 -----
 
@@ -517,7 +538,7 @@ Other ideas to test ( not tested currently ):
 
 <ins>Test-files create:</ins>
 
-I've tested with these filename.
+I've tested with these filenames.
 
 <details>
 <summary>Details: (click to open)</summary>
