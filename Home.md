@@ -112,6 +112,22 @@ Email-Adress inserted by mailto:.
 | thunderbird _vendor-_ | yes | yes (only single adress)
 | evolution    | yes     | yes
 
+
+<!-- Das ist nicht so relevent:
+Rare exception:<br/>
+This is all only valid for TO= :<br/>
+ - OK: example: mailto:?to=a@b.net. The was tested here.<br/>
+ - not tested: example: mailto:a@b.net. (= without to=) The was not tested here.<br/>
+   E.g. with Kmail %-encoded (= mailto:a%40b.net) does not work correctly.<br/>
+   defect: kmail mailto:"a a"<a%40b.net>?to=c%40dd.de<br/>
+   OK: kmail mailto:'%22a a%22%3Ca%40b.net%3E'?to=c%40dd.de<br/>
+   OK: kmail mailto:%22a%20a%22%3Ca%40b.net%3E?to=c%40dd.de<br/>
+   E.g. with Evolution %-encoded (= mailto:a%40b.net) does not work correctly.<br/>
+   OK: evolution mailto:'%22a%20a%22%3Ca%40b.net%3E'?to=c%40dd.de<br/>
+   OK: evolution "mailto:%22a a%22%3Ca%40b.net%3E?to=c%40dd.de"<br/>
+   OK: evolution mailto:%22a%20a%22%3Ca%40b.net%3E?to=c%40dd.de<br/>
+--->
+
 Email-Adress inserted by mailto: multipe adresses
 
 | program      | multiple via to/cc/bcc=..        |
