@@ -5,7 +5,7 @@ This is an overview about the parameters to compose email with attachment for di
 
 Improvements to this document are welcome. Otherwise: maybe fork it, if I'm not active here anymore.
 
-Date: 2026-06-03
+Date: 2026-08-11
 
 <ins>My environment:</ins>
 
@@ -81,8 +81,8 @@ Email-Adress inserted by parameter.
 | kmail       | mailto:    | -       | yes  | yes | yes
 | geary       | mailto:    |
 | thunderbird | mailto:    |
-| thunderbird | _vendor-_ mailto:|
-| thunderbird | -remote ...|
+| thunderbird | _vendor-_  |
+| thunderbird | _vendor-_ -remote ...|
 | evolution   | mailto:    |
 
 <ins>Notes / Info to headlines:</ins>
@@ -109,7 +109,25 @@ Email-Adress inserted by mailto:.
 | kmail        | yes     | yes
 | geary        | yes     | yes
 | thunderbird  | yes     | yes
+| thunderbird _vendor-_ | yes | yes (only single adress)
 | evolution    | yes     | yes
+
+Email-Adress inserted by mailto: multipe adresses
+
+| program      | multiple via to/cc/bcc=..        |
+|--------------|----------------------------------|
+| Example      | mailto:?to=a@b.net&to=c@d.net    |
+| balsa        | yes
+| claws-mail   | no
+| sylpheed     | no
+| kmail        | yes
+| geary        | no
+| thunderbird  | yes
+| thunderbird _vendor-_ | (yes)<sup>[1](#a1)</sup>
+| evolution    | yes
+
+<ins>Notes / Info to headlines:</ins>
+- <b>1</b> =  but not with %-encoded input. You must escape ' and , with \ before.
 
 ### Problem characters
 
@@ -122,7 +140,11 @@ Email-Adress inserted by mailto:.
 | kmail        | todo
 | geary        | space character            |
 | thunderbird  | todo                       |
+| thunderbird _vendor-_ | , ' <sup>[1](#a1)</sup>
 | evolution    | 
+
+<ins>Notes / Info to headlines:</ins>
+- <b>1</b> =  When inserting multiples: So not use %-encoded input. You must escape ' and , with \ before.
 
 ## Inserted by parameter
 
@@ -280,11 +302,11 @@ Special character problems in URI are normaly only these not converted character
 | balsa         | no
 | claws-mail    | only 1 file<sup>[2](#d2)</sup> | &                   | no
 | sylpheed      | - 
-| kmail         | yes| &=<sup>[5](#d5)</sup> ? # % <sup>[4](#d4)</sup> | yes, but still: &= <sup>[5](#d5)</sup>  | no
+| kmail         | yes| &=<sup>[4](#d4)</sup> ? # % <sup>[3](#d3)</sup> | yes, but still: &= <sup>[4](#d4)</sup>  | no
 | geary         | yes                            | & ? % # '           | yes                                     | no
 | thunderbird   | -
-| thunderbird*  | (yes)*         | , " sometimes ' <sup>[9](#d9)</sup> | only for single file, with extra handle <sup>[10](#d10)</sup> | only for single file, with extra handle [10]
-| evolution     | yes| & ? % <sup>[7](#d7)</sup> # <sup>[8](#d8)</sup> | yes                                     | ? % <sup>[6](#d6)</sup> #
+| thunderbird*  | (yes)*         | , <sup>[8](#d8)</sup> " sometimes ' <sup>[9](#d9)</sup> | only for single file, with extra handle <sup>[10](#d10)</sup> | only for single file, with extra handle [10]
+| evolution     | yes| & ? % <sup>[6](#d6)</sup> # <sup>[7](#d7)</sup> | yes                                     | ? % <sup>[5](#d5)</sup> #
 
 * thunderbird = only in vendor own variant
 
@@ -297,24 +319,36 @@ Special character problems in URI are normaly only these not converted character
   - Fix: %-encoding possible (e.g. for &)<a name="d1"></a>
 - <b>2</b>: claws:
   - only one single file possible ; Info Dialog in claws<a name="d2"></a>
-- <b>4</b>: kmail: ? # %
+- <b>3</b>: kmail: ? # %
   - % only with string, which looks like a [%-encoding-sequence](https://en.wikipedia.org/wiki/Percent-encoding), e.g.: %20 or %7C ; example problem file: `percentOf%7ColumnsInFilename`:
   - Not working is: Tried to fix with an addational (=second* time) uri-encode (fully, without reservered), does not help for kmail.<a name="d4"></a>
-- <b>5</b>: kmail: special problem: example problem file: `test&=file` or `test&xxx=file`: Both characters `&`and `=` in this order (!), is the problem. That problem exists in normal and uri (=file://) pathes. See [Bug-Report](https://bugs.kde.org/show_bug.cgi?id=521622).
+- <b>4</b>: kmail: special problem: example problem file: `test&=file` or `test&xxx=file`: Both characters `&`and `=` in this order (!), is the problem. That problem exists in normal and uri (=file://) pathes. See [Bug-Report](https://bugs.kde.org/show_bug.cgi?id=521622).
   - Fix is: URI-Encode:  % => %25 ; The total filename looks like: `...attach="/home/user/test%2526%253Dfile"` (alternative: `%26%253D"` or `%2526%3D"`)
   - Don't work here: `g_filename_from_uri (...) => g_uri_escape_string (...) ` . This will make a full complete Percent-encoding String (= but this time as a uri-encoding without any reserved characters) .<a name="d5"></a>
-- <b>6</b>: evolution: & % ( note for normal path only: % only with string, which looks like a [%-encoding-sequence](https://en.wikipedia.org/wiki/Percent-encoding), e.g.: %20 ) ;
+- <b>5</b>: evolution: & % ( note for normal path only: % only with string, which looks like a [%-encoding-sequence](https://en.wikipedia.org/wiki/Percent-encoding), e.g.: %20 ) ;
   - Problem example: Filename with %20 inside. E.g. filename with %-inside: 'percentOf%7ColumnsInFilename' => will be interpreded as 'percentOf|olumnsInFilename' (but this file does not exists)
   - Fix is: URI-Encode:  % => %25 and & => %26 ;
   - Fix is (alternative):  This will make a full complete Percent-encoding String (( The URI from before has some reserved characters, which was not converted ; that was the problem here)) . `g_filename_from_uri (...) => g_uri_escape_string (...) ` .<a name="d6"></a>
-- <b>7</b>: evolution: % ( note for uri path only: % will be everytime interpreted as a [%-encoding-sequence](https://en.wikipedia.org/wiki/Percent-encoding), e.g.: %20), also when not possible, and will fail e.g. for file: 'test%file') ;
+- <b>6</b>: evolution: % ( note for uri path only: % will be everytime interpreted as a [%-encoding-sequence](https://en.wikipedia.org/wiki/Percent-encoding), e.g.: %20), also when not possible, and will fail e.g. for file: 'test%file') ;
   - Fix is: URI-Encode some chars:  % => %25 and & => %26 ( it looks like, it doesn't, if you make double %encoding: also the already %-encoded could be endcoded, without problems (like %20 => to %2520));<a name="d7"></a>
-- <b>8</b>: evolution: ? #
+- <b>7</b>: evolution: ? #
   - Fix is: g_uri_escape_string ( uri ) = Do an addational (=second* time) uri-encode(= but this time as a uri-encoding without any reserved characters). Example: a#b => a%23b => a%2523b. It looks a bit strange, but it is working.
   - Fix is (alternative, bedder): `g_filename_from_uri (...) => g_uri_escape_string (...) ` . This will make a full complete Percent-encoding String (= but this time as a uri-encoding without any reserved characters) .<a name="d8"></a>
+- <b>8</b>: thunderbird: Problem with `,`
+  Example with filename: "a,b": Is correct working:
+    - `"to='a@b.com',attachment='file:///home/user/a%2Cb'"` or
+    - `"to='a@b.com',attachment='file:///home%2Fuser%2Fa%2Cb'"`
+    <a name="d8"></a>
+    Sometimes alternative an escape with slash (`\`) may work:
+     - via QT it seems to work.
+     - via GLib not tested. TODO.
+     - via Mate-Terminal not working.
 - <b>9</b>: thunderbird: Problem are filename which ends with '. This file, and the followed-up files are not attached.
   - Exception: Adding this problem file as the last file will work correctly.
   - Fix: replace ' with %27<a name="d9"></a>
+  - Example for , (filename: "a,b"):
+    - Not Working: `"to='a@b.com',attachment='file:///home/user/a%2CDb'"`
+    - Working: `"to='a@b.com',attachment='file:///home%2Fuser%2Fa%2Cb'"`
 - <b>10</b>: thunderbird: This is only working for a single file.
   Important: skip the outer single quotes.
   - Example: `"attach=%2Fhome%2Fuser%2Ftest%20file"`.
